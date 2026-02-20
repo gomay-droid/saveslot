@@ -2,6 +2,37 @@
 
 Seu acervo de jogos em um só lugar. Registre jogos manualmente ou sincronize com Steam.
 
+## Subir para o Git e publicar na web
+
+### 1. Criar repositório no GitHub
+
+1. Acesse [github.com/new](https://github.com/new)
+2. Nome do repositório: **saveslot** (ou outro)
+3. Crie o repositório **sem** README (o projeto já tem um)
+
+### 2. Conectar e enviar o código
+
+No terminal, na pasta do projeto:
+
+```bash
+git remote add origin https://github.com/SEU_USUARIO/saveslot.git
+git branch -M main
+git push -u origin main
+```
+
+(Substitua `SEU_USUARIO/saveslot` pela URL do seu repositório.)
+
+### 3. Publicar na web (Vercel)
+
+1. Acesse [vercel.com](https://vercel.com) e faça login (pode usar conta GitHub)
+2. **Add New** → **Project** → importe o repositório **saveslot**
+3. Deixe as opções padrão (Vite já é detectado) e clique em **Deploy**
+4. Em alguns segundos o site estará no ar em `https://saveslot-xxx.vercel.app`
+
+Você pode configurar um domínio próprio depois em **Settings** do projeto na Vercel.
+
+---
+
 ## Rodar localmente
 
 ```bash
