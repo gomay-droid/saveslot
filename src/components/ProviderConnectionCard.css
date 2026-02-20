@@ -1,0 +1,100 @@
+.provider-card {
+  background: var(--card);
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+  padding: 20px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.provider-card__header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+  min-width: 0;
+}
+
+.provider-card__icon {
+  font-size: 36px;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+}
+
+.provider-card__info {
+  min-width: 0;
+}
+
+.provider-card__name {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.provider-card__status {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.provider-card__status--connected {
+  color: #22c55e;
+}
+
+.provider-card__status--disconnected {
+  color: var(--text-secondary);
+}
+
+.provider-card__status--soon {
+  color: var(--primary);
+  opacity: 0.9;
+}
+
+.provider-card__actions {
+  flex-shrink: 0;
+}
+
+.provider-card__btn {
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: opacity 0.2s, background 0.2s;
+}
+
+.provider-card__btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.provider-card__btn--connect {
+  background: var(--primary);
+  color: var(--text);
+}
+
+.provider-card__btn--connect:not(:disabled):hover {
+  background: var(--primary-light);
+}
+
+.provider-card__btn--disconnect {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--card-border);
+}
+
+.provider-card__btn--disconnect:hover {
+  border-color: #dc2626;
+  color: #dc2626;
+}

@@ -1,0 +1,146 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: var(--card);
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  border: 1px solid var(--card-border);
+  border-bottom: none;
+  padding: 24px;
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+@media (min-width: 768px) {
+  .modal-overlay {
+    align-items: center;
+  }
+
+  .modal {
+    border-radius: 20px;
+    border: 1px solid var(--card-border);
+    margin: 24px;
+  }
+}
+
+.modal__title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 20px;
+}
+
+.modal__label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.modal__input {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 16px;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+
+.modal__input::placeholder {
+  color: var(--text-secondary);
+}
+
+.modal__textarea {
+  resize: vertical;
+  min-height: 72px;
+}
+
+.modal__textarea::placeholder {
+  color: var(--text-secondary);
+}
+
+.modal__select {
+  cursor: pointer;
+  appearance: auto;
+}
+
+.modal__select option {
+  background: var(--card);
+  color: var(--text);
+}
+
+.modal__status-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.modal__status-chip {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--card-border);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.modal__status-chip:hover {
+  border-color: var(--primary);
+}
+
+.modal__status-chip--active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.modal__actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--card-border);
+}
+
+.modal__btn {
+  flex: 1;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  border: none;
+}
+
+.modal__btn--cancel {
+  background: transparent;
+  border: 1px solid var(--card-border);
+  color: var(--text-secondary);
+}
+
+.modal__btn--save {
+  background: var(--primary);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.modal__btn--save:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

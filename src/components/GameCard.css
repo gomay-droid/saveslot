@@ -1,0 +1,84 @@
+.game-card {
+  background: var(--card);
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.game-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.game-card__name {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+  flex: 1;
+  min-width: 0;
+}
+
+.game-card__header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.game-card__status {
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.game-card__edit {
+  padding: 6px 8px;
+  background: transparent;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  opacity: 0.8;
+  transition: opacity 0.2s, border-color 0.2s;
+}
+
+.game-card__edit:hover {
+  opacity: 1;
+  border-color: var(--primary);
+}
+
+.game-card__platform {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.game-card__footer {
+  display: flex;
+  gap: 16px;
+}
+
+.game-card__meta {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.game-card__meta--rating {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.game-card__observations {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(30, 58, 95, 0.3);
+}
