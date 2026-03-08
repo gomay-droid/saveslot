@@ -1,0 +1,163 @@
+.avatar-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+}
+
+@media (min-width: 480px) {
+  .avatar-modal {
+    align-items: center;
+    padding: 24px;
+  }
+}
+
+.avatar-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.avatar-modal__box {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  max-height: 85vh;
+  overflow-y: auto;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 16px 16px 0 0;
+  padding: 20px;
+}
+
+@media (min-width: 480px) {
+  .avatar-modal__box {
+    border-radius: 16px;
+  }
+}
+
+.avatar-modal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.avatar-modal__title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.avatar-modal__close {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.avatar-modal__close:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.avatar-modal__section {
+  margin-bottom: 24px;
+}
+
+.avatar-modal__section:last-child {
+  margin-bottom: 0;
+}
+
+.avatar-modal__section-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.avatar-modal__file-input {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.avatar-modal__btn {
+  display: inline-block;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  border: none;
+  margin-right: 8px;
+  margin-bottom: 8px;
+}
+
+.avatar-modal__btn--upload {
+  color: #fff;
+  background: var(--primary);
+}
+
+.avatar-modal__btn--upload:hover {
+  background: var(--primary-light);
+}
+
+.avatar-modal__btn--remove {
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid var(--card-border);
+}
+
+.avatar-modal__btn--remove:hover {
+  color: #ef4444;
+  border-color: #ef4444;
+}
+
+.avatar-modal__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.avatar-modal__avatar-btn {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  border: 2px solid var(--card-border);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.15s;
+}
+
+.avatar-modal__avatar-btn:hover {
+  border-color: var(--primary);
+  transform: scale(1.05);
+}
+
+.avatar-modal__avatar-emoji {
+  font-size: 28px;
+  line-height: 1;
+}
+
+@media (min-width: 480px) {
+  .avatar-modal__avatar-emoji {
+    font-size: 32px;
+  }
+}

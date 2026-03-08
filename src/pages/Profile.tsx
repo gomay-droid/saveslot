@@ -1,8 +1,13 @@
+import { useState } from 'react';
+import { useAuth } from '../context/AuthContext';
 import { useConnection } from '../context/ConnectionContext';
 import { useGames } from '../context/GamesContext';
 import { ProviderConnectionCard } from '../components/ProviderConnectionCard';
+import { ProfileAvatarModal } from '../components/ProfileAvatarModal';
 import { PROVIDERS, getProviderStatus } from '../providers/registry';
+import { isSteamBackendConfigured, getSteamBackendMessage } from '../api/client';
 import { calcProfileStats, getTopGamesByHours } from '../utils/profileStats';
+import { getAvatarById } from '../data/avatars';
 import type { ProviderId } from '../types/provider';
 import type { Game } from '../types/game';
 import './Profile.css';
@@ -15,8 +20,18 @@ const statusColors: Record<Game['status'], string> = {
 };
 
 export function Profile() {
+  const { user, logout } = useAuth();
   const { steamConnected, connectProvider, disconnectProvider } = useConnection();
   const { games } = useGames();
+  const [avatarModalOpen, setAvatarModalOpen] = useState(false);
+
+  const avatarContent = user?.avatarPhotoUrl ? (
+    <img src={user.avatarPhotoUrl} alt="" className="profile__avatar-img" />
+  ) : (
+    <span className="profile__avatar-emoji" aria-hidden>
+      {user?.avatarId ? (getAvatarById(user.avatarId)?.emoji ?? '👤') : '👤'}
+    </span>
+  );
 
   const stats = calcProfileStats(games);
   const topGames = getTopGamesByHours(games, 5);
@@ -41,10 +56,27 @@ export function Profile() {
       <h1 className="profile__title">Meu Perfil</h1>
 
       <div className="profile__card profile__card--header">
-        <div className="profile__avatar" aria-hidden>👤</div>
-        <h2 className="profile__name">Gamer</h2>
-        <p className="profile__subtitle">@gamer_vault</p>
+        <button
+          type="button"
+          className="profile__avatar-wrap"
+          onClick={() => setAvatarModalOpen(true)}
+          aria-label="Alterar foto de perfil"
+        >
+          <div className="profile__avatar">
+            {avatarContent}
+          </div>
+          <span className="profile__avatar-edit">Alterar</span>
+        </button>
+        <h2 className="profile__name">{user?.nickname ?? 'Gamer'}</h2>
+        <p className="profile__subtitle">{user?.email ?? '@gamer_vault'}</p>
+        <button type="button" className="profile__logout" onClick={logout}>
+          Sair
+        </button>
       </div>
+
+      {avatarModalOpen && (
+        <ProfileAvatarModal onClose={() => setAvatarModalOpen(false)} />
+      )}
 
       <div className="profile__card">
         <h3 className="profile__section-title">ESTATÍSTICAS</h3>
@@ -102,10 +134,14 @@ export function Profile() {
         <p className="profile__section-desc">
           Conecte suas contas para sincronizar jogos automaticamente.
         </p>
+        {getSteamBackendMessage() && (
+          <p className="profile__steam-hint">{getSteamBackendMessage()}</p>
+        )}
         <div className="profile__providers">
           {providerIds.map((id) => {
             const provider = PROVIDERS[id];
             const status = getProviderStatus(id, steamConnected);
+            const steamUnavailable = id === 'steam' && !isSteamBackendConfigured();
             return (
               <ProviderConnectionCard
                 key={id}
@@ -116,6 +152,7 @@ export function Profile() {
                 credentialsConfigured={provider.credentialsConfigured}
                 onConnect={() => connectProvider(id)}
                 onDisconnect={() => disconnectProvider(id)}
+                connectDisabled={steamUnavailable}
               />
             );
           })}

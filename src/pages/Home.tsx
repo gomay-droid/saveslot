@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import type { Game } from '../types/game';
 import { GameCard } from '../components/GameCard';
 import { AddGameModal } from '../components/AddGameModal';
@@ -6,6 +6,8 @@ import { useGames } from '../context/GamesContext';
 import { useConnection } from '../context/ConnectionContext';
 import { fetchSteamSync } from '../api/client';
 import './Home.css';
+
+const STEAM_JUST_CONNECTED_KEY = 'gamevault_steam_just_connected';
 
 export function Home() {
   const { games, addGame, updateGame, mergeSteamGames } = useGames();
@@ -33,6 +35,29 @@ export function Home() {
       setSyncing(false);
     }
   }, [steamId, mergeSteamGames]);
+
+  // Ao entrar com Steam, sincronizar jogos automaticamente
+  useEffect(() => {
+    if (!steamId || !steamConnected) return;
+    if (sessionStorage.getItem(STEAM_JUST_CONNECTED_KEY) !== '1') return;
+    sessionStorage.removeItem(STEAM_JUST_CONNECTED_KEY);
+    (async () => {
+      setSyncing(true);
+      setSyncMessage(null);
+      try {
+        const { games: steamGames, private: isPrivate, message } = await fetchSteamSync(steamId);
+        if (isPrivate && message) {
+          setSyncMessage(message);
+        } else {
+          mergeSteamGames(steamGames);
+        }
+      } catch (err) {
+        setSyncMessage(err instanceof Error ? err.message : 'Erro ao sincronizar');
+      } finally {
+        setSyncing(false);
+      }
+    })();
+  }, [steamId, steamConnected, mergeSteamGames]);
 
   return (
     <section className="home">

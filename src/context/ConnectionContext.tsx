@@ -2,7 +2,9 @@ import { createContext, useContext, useState, useCallback, useEffect, type React
 import type { ProviderId } from '../types/provider';
 import { getSteamAuthUrl } from '../api/client';
 
-const STEAM_ID_KEY = 'gamevault_steam_id';
+function steamIdKey(userId: string) {
+  return `gamevault_steam_id_${userId}`;
+}
 
 interface ConnectionState {
   steamConnected: boolean;
@@ -17,22 +19,27 @@ interface ConnectionContextValue extends ConnectionState {
 
 const ConnectionContext = createContext<ConnectionContextValue | null>(null);
 
-function loadSteamId(): string | null {
-  return localStorage.getItem(STEAM_ID_KEY);
+interface ConnectionProviderProps {
+  children: ReactNode;
+  userId: string;
 }
 
-export function ConnectionProvider({ children }: { children: ReactNode }) {
-  const [steamId, setSteamId] = useState<string | null>(() => loadSteamId());
+export function ConnectionProvider({ children, userId }: ConnectionProviderProps) {
+  const [steamId, setSteamId] = useState<string | null>(() => localStorage.getItem(steamIdKey(userId)));
 
   const steamConnected = !!steamId;
 
   useEffect(() => {
+    setSteamId(localStorage.getItem(steamIdKey(userId)));
+  }, [userId]);
+
+  useEffect(() => {
     if (steamId) {
-      localStorage.setItem(STEAM_ID_KEY, steamId);
+      localStorage.setItem(steamIdKey(userId), steamId);
     } else {
-      localStorage.removeItem(STEAM_ID_KEY);
+      localStorage.removeItem(steamIdKey(userId));
     }
-  }, [steamId]);
+  }, [userId, steamId]);
 
   // Processar steamId da URL após redirect do Steam OpenID
   useEffect(() => {
@@ -50,7 +57,8 @@ export function ConnectionProvider({ children }: { children: ReactNode }) {
 
   const connectProvider = useCallback((provider: ProviderId) => {
     if (provider === 'steam') {
-      window.location.href = getSteamAuthUrl();
+      const url = getSteamAuthUrl();
+      if (url) window.location.href = url;
     }
   }, []);
 

@@ -9,6 +9,8 @@ interface ProviderConnectionCardProps {
   credentialsConfigured: boolean;
   onConnect?: () => void;
   onDisconnect?: () => void;
+  /** Desabilita o botão Conectar (ex.: Steam sem backend em produção) */
+  connectDisabled?: boolean;
 }
 
 export function ProviderConnectionCard({
@@ -19,10 +21,11 @@ export function ProviderConnectionCard({
   credentialsConfigured,
   onConnect,
   onDisconnect,
+  connectDisabled = false,
 }: ProviderConnectionCardProps) {
   const isConnected = status === 'connected';
   const isComingSoon = status === 'coming_soon';
-  const isButtonDisabled = isComingSoon || (providerId === 'playstation' && !credentialsConfigured);
+  const isButtonDisabled = connectDisabled || isComingSoon || (providerId === 'playstation' && !credentialsConfigured);
 
   const getStatusLabel = () => {
     if (isConnected) return 'Conectado';

@@ -214,6 +214,6 @@ app.get('/api/steam/sync', async (req, res) => {
 app.listen(PORT, () => {
   console.log(`API rodando em http://localhost:${PORT}`);
   if (!STEAM_API_KEY) {
-    console.warn('AVISO: STEAM_API_KEY não definida. Configure em .env');
+    console.warn('AVISO: STEAM_API_KEY não definida. Crie .env na raiz do projeto com STEAM_API_KEY (veja COMO_ATIVAR_STEAM.md)');
   }
 });

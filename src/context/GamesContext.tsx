@@ -1,7 +1,9 @@
 import { createContext, useContext, useState, useCallback, useEffect, type ReactNode } from 'react';
 import type { Game } from '../types/game';
 
-const STORAGE_KEY = 'gamevault_games';
+function storageKey(userId: string) {
+  return `gamevault_games_${userId}`;
+}
 
 interface GamesContextValue {
   games: Game[];
@@ -13,9 +15,9 @@ interface GamesContextValue {
 
 const GamesContext = createContext<GamesContextValue | null>(null);
 
-function loadGames(): Game[] {
+function loadGames(userId: string): Game[] {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(storageKey(userId));
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? parsed : [];
@@ -24,20 +26,29 @@ function loadGames(): Game[] {
   }
 }
 
-function saveGames(games: Game[]) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(games));
+function saveGames(userId: string, games: Game[]) {
+  localStorage.setItem(storageKey(userId), JSON.stringify(games));
 }
 
 function generateId() {
   return Date.now().toString(36) + Math.random().toString(36).slice(2);
 }
 
-export function GamesProvider({ children }: { children: ReactNode }) {
-  const [games, setGamesState] = useState<Game[]>(() => loadGames());
+interface GamesProviderProps {
+  children: ReactNode;
+  userId: string;
+}
+
+export function GamesProvider({ children, userId }: GamesProviderProps) {
+  const [games, setGamesState] = useState<Game[]>(() => loadGames(userId));
 
   useEffect(() => {
-    saveGames(games);
-  }, [games]);
+    setGamesState(loadGames(userId));
+  }, [userId]);
+
+  useEffect(() => {
+    saveGames(userId, games);
+  }, [userId, games]);
 
   const addGame = useCallback((game: Omit<Game, 'id'>) => {
     setGamesState((prev) => [...prev, { ...game, id: generateId() }]);
